@@ -1,0 +1,213 @@
+{
+	"name": "Fireflies",
+	"slug": "fireflies",
+	"version": 1,
+	"description": "Glowing fireflies drift over a stylised mountain horizon. The cursor attracts the swarm and makes them flare bright.",
+	"dependencies": [],
+	"authorName": "@ybouane",
+	"authorUrl": "https://x.com/ybouane",
+	"tags": [
+		"fireflies",
+		"particles",
+		"glow",
+		"interactive",
+		"premium"
+	],
+	"category": "Premium",
+	"featured": true,
+	"poster": "/images/heroes/fireflies.png",
+	"install": {
+		"package": "@crazygl/hero-fireflies"
+	},
+	"config": {
+		"managedWidth": true,
+		"innerWidth": 1100,
+		"managedHeight": true,
+		"defaultHeight": 720,
+		"styleInheritance": "none",
+		"usesCanvas": true,
+		"usesWebGL": true,
+		"pointerTracking": true,
+		"resizeTracking": true,
+		"interactive": true,
+		"supportsFontCustomization": true,
+		"interactivityModes": [
+			"pointer",
+			"none"
+		],
+		"interactivity": "pointer"
+	},
+	"customizer": {
+		"sections": [
+			{
+				"label": "Content",
+				"fields": [
+					{
+						"id": "contentType",
+						"label": "Content Type",
+						"type": "select",
+						"default": "heading",
+						"options": [
+							{
+								"label": "Heading",
+								"value": "heading"
+							},
+							{
+								"label": "Two Columns",
+								"value": "two-columns"
+							},
+							{
+								"label": "Custom",
+								"value": "custom"
+							}
+						]
+					},
+					{
+						"id": "heading",
+						"label": "Heading",
+						"type": "text",
+						"default": "Glow.",
+						"showWhen": {
+							"contentType": "heading"
+						}
+					},
+					{
+						"id": "subheading",
+						"label": "Subheading",
+						"type": "textarea",
+						"default": "Hover to gather the fireflies \u2014 they brighten as the cursor draws near.",
+						"showWhen": {
+							"contentType": "heading"
+						}
+					},
+					{
+						"id": "column1",
+						"label": "Column 1",
+						"type": "node",
+						"default": "<h2>Layered silhouettes</h2><p>Far/mid/near tree silhouettes with parallax.</p>",
+						"showWhen": {
+							"contentType": "two-columns"
+						}
+					},
+					{
+						"id": "column2",
+						"label": "Column 2",
+						"type": "node",
+						"default": "<h2>Cursor attracts</h2><p>Nearby fireflies drift toward the pointer + flare bright.</p>",
+						"showWhen": {
+							"contentType": "two-columns"
+						}
+					},
+					{
+						"id": "content",
+						"label": "Content",
+						"type": "node",
+						"default": "<h1>Glow.</h1>",
+						"showWhen": {
+							"contentType": "custom"
+						}
+					}
+				]
+			},
+			{
+				"label": "Scene",
+				"fields": [
+					{
+						"id": "skyTop",
+						"label": "Sky top",
+						"type": "color",
+						"default": "#10183a"
+					},
+					{
+						"id": "skyBottom",
+						"label": "Sky bottom",
+						"type": "color",
+						"default": "#06080f"
+					},
+					{
+						"id": "showMountains",
+						"label": "Show mountains",
+						"type": "toggle",
+						"default": true
+					},
+					{
+						"id": "mountainColor",
+						"label": "Mountain colour",
+						"type": "color",
+						"default": "#0a0d12",
+						"showWhen": {
+							"showMountains": true
+						}
+					},
+					{
+						"id": "fireflyColor",
+						"label": "Firefly",
+						"type": "color",
+						"default": "#dfff80"
+					},
+					{
+						"id": "accentColor",
+						"label": "Firefly accent",
+						"type": "color",
+						"default": "#ffb060"
+					}
+				]
+			},
+			{
+				"label": "Fireflies",
+				"fields": [
+					{
+						"id": "fireflyCount",
+						"label": "Count",
+						"type": "slider",
+						"default": 60,
+						"min": 12,
+						"max": 120,
+						"step": 4
+					},
+					{
+						"id": "fireflySize",
+						"label": "Size",
+						"type": "slider",
+						"default": 1,
+						"min": 0.4,
+						"max": 2.5,
+						"step": 0.05
+					},
+					{
+						"id": "drift",
+						"label": "Drift speed",
+						"type": "slider",
+						"default": 0.5,
+						"min": 0,
+						"max": 2,
+						"step": 0.05
+					},
+					{
+						"id": "cursorPull",
+						"label": "Cursor pull",
+						"type": "slider",
+						"default": 1,
+						"min": 0,
+						"max": 3,
+						"step": 0.05
+					}
+				]
+			},
+			{
+				"label": "Typography",
+				"fields": [
+					{
+						"id": "headingFontFamily",
+						"label": "Heading Font",
+						"type": "font",
+						"default": "Inherit",
+						"showWhen": {
+							"contentType": "heading"
+						}
+					}
+				]
+			}
+		]
+	}
+}
